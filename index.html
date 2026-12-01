@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ярослав Кукар — тестировщик ПО · приёмочный тест страницы вакансий New IT</title>
-<meta name="description" content="Семь находок на странице вакансий newsite.by: 16 МБ веса, аватар 4021 px в слот 456 px, заблокированный зум, 21 заголовок h1. У каждой находки шаги воспроизведения и фикс. Резюме тестировщика.">
+<meta name="description" content="Шесть находок на странице вакансий newsite.by: три аватара из пятнадцати не масштабированы, заблокированный зум, 21 заголовок h1, canonical на главную. У каждой находки шаги воспроизведения, фикс и оценка, могло ли это быть задумано. Резюме тестировщика.">
 <meta name="theme-color" content="#5700e5">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Ваша страница вакансий весит 16 мегабайт">
-<meta property="og:description" content="Семь находок, каждая воспроизводится за тридцать секунд. Отклик тестировщика ПО в New IT.">
+<meta property="og:description" content="Шесть находок, каждая воспроизводится за тридцать секунд. Отклик тестировщика ПО в New IT.">
 <meta property="og:url" content="https://kerarty.github.io/cv-newsite/">
 <meta property="og:locale" content="ru_RU">
 <link rel="canonical" href="https://kerarty.github.io/cv-newsite/">
@@ -48,7 +48,7 @@
       <h1 class="hero__h">Ваша страница вакансий весит <span class="hero__num" data-count="16,0">16,0</span> мегабайта</h1>
 
       <p class="hero__lead">
-        Ярослав Кукар, тестировщик ПО. Открыл её как чужой продукт: 91 запрос, 84 изображения, семь находок.
+        Ярослав Кукар, тестировщик ПО. Открыл её как чужой продукт: 91 запрос, 84 изображения, шесть находок.
         У каждой ниже шаги воспроизведения, причина и фикс. Эта страница собрана по тем же правилам и весит
         <strong><span data-live="weight">— КБ</span></strong>.
       </p>
@@ -157,7 +157,7 @@
   <section class="sec sec--dark" id="findings">
     <div class="wrap">
       <p class="eyebrow">03 · Находки</p>
-      <h2 class="sec__h">Семь дефектов, каждый воспроизводится за полминуты</h2>
+      <h2 class="sec__h">Шесть дефектов, каждый воспроизводится за полминуты</h2>
       <p class="sec__lead">
         Ниже нет ни одной вещи, которую нельзя проверить самому. Код для консоли скопирован из сессии;
         вывод в блоках — настоящий, а не пересказанный.
@@ -169,35 +169,49 @@
           <header class="bug__head">
             <span class="bug__id">QA-01</span>
             <span class="bug__sev">S2</span>
-            <h3 class="bug__title">Страница вакансий отдаёт 16 мегабайт, из них 14,9 — файлы изображений</h3>
+            <h3 class="bug__title">Три файла изображений не масштабированы: 12 МБ там, где хватило бы 0,3</h3>
           </header>
           <div class="bug__grid">
             <div class="bug__cell">
               <h4>Воспроизвести</h4>
-              <pre><code>DevTools → Network → Disable cache
-Ctrl+Shift+R, смотреть строку суммы внизу</code></pre>
+              <pre><code>[...document.querySelectorAll('.modal-window__img-mask')]
+  .map(i => `${i.src.split('/').pop()} ${i.naturalWidth}`)
+
+// и в Network при холодном кэше:
+// всего 16 413 КБ · 91 запрос</code></pre>
             </div>
             <div class="bug__cell">
               <h4>Что видно</h4>
-              <pre><code>всего  16 413 КБ · 91 запрос
-файлы изображений  15 223 КБ
-скрипты               542 КБ
-стили                 678 КБ
-видео                 148 КБ</code></pre>
+              <pre><code>team_angelina_2.jpg   4021 px
+team_alexandra_2.jpg  3021 px
+team_ivan_2.jpg       2013 px
+playx2.png   2400 px, дважды, 4,1 МБ
+
+слот в модалке:  456 CSS px
+слот play-карточки: 829 CSS px</code></pre>
             </div>
             <div class="bug__cell">
               <h4>Причина</h4>
               <p>
-                Постер видео в герое отдаётся PNG-файлом 2400×1512 на 4,1 МБ, хотя это фотография.
-                Рядом три аватара команды по 2–3,6 МБ. Одна страница вакансий тянет больше, чем
-                вся эта страница целиком, умноженная на сорок.
+                Двенадцать из пятнадцати аватаров в модалке масштабированы правильно: 576–1023 px
+                под слот 456. Три файла — 2013, 3021 и 4021 px — пришли из фотосессии без ресайза
+                и весят 0,5, 3,6 и 2,7 МБ. Плюс <code>playx2.png</code> отдаётся PNG в 4,1 МБ
+                дважды, хотя это фотография.
               </p>
             </div>
             <div class="bug__cell bug__cell--fix">
               <h4>Фикс</h4>
               <p>
-                Постер в WebP на 1600 px, аватары через <code>srcset</code> под слот 456 px.
-                Ожидаемый вес страницы после правки — около 1,2 МБ без потери качества на экране.
+                Процесс в студии уже правильный — выпали три файла. Достаточно прогнать их
+                тем же ресайзом, что остальные двенадцать, и отдавать play-картинку в WebP.
+                Ожидаемый вес: 16 МБ → около 5 МБ.
+              </p>
+            </div>
+            <div class="bug__cell bug__cell--doubt">
+              <h4>Могло быть задумано</h4>
+              <p>
+                Запас «на будущее» под retina-экраны — но слот фиксирован, а 12 из 15 файлов
+                в него укладываются. Скорее пропуск, чем решение.
               </p>
             </div>
           </div>
@@ -206,44 +220,6 @@ Ctrl+Shift+R, смотреть строку суммы внизу</code></pre>
         <article class="bug" data-sev="S2">
           <header class="bug__head">
             <span class="bug__id">QA-02</span>
-            <span class="bug__sev">S2</span>
-            <h3 class="bug__title">Аватар 4021 × 4021 стоит в слот 456 × 456</h3>
-          </header>
-          <div class="bug__grid">
-            <div class="bug__cell">
-              <h4>Воспроизвести</h4>
-              <pre><code>const i = document.querySelector('.peoples-card img')
-i.naturalWidth   // 4021
-i.clientWidth    // 456</code></pre>
-            </div>
-            <div class="bug__cell">
-              <h4>Что видно</h4>
-              <pre><code>team_angelina_2.jpg  4021px  2722 КБ
-team_alexandra_2.jpg 3021px  3628 КБ
-team_ivan_2.jpg      2013px   528 КБ
-слот на экране:      456px</code></pre>
-            </div>
-            <div class="bug__cell">
-              <h4>Причина</h4>
-              <p>
-                В разметку попадают исходники из фотосессии без ресайза. По площади это 78-кратный
-                запас: 16,2 млн пикселей на файл против 208 тысяч, которые реально видны на экране.
-                Ни на одном устройстве такой запас не нужен.
-              </p>
-            </div>
-            <div class="bug__cell bug__cell--fix">
-              <h4>Фикс</h4>
-              <p>
-                <code>srcset</code> на 456, 912 и 1368 px плюс <code>sizes="456px"</code>.
-                Исходники остаются в архиве, но в браузер уходит 40–60 КБ вместо мегабайт.
-              </p>
-            </div>
-          </div>
-        </article>
-
-        <article class="bug" data-sev="S2">
-          <header class="bug__head">
-            <span class="bug__id">QA-03</span>
             <span class="bug__sev">S2</span>
             <h3 class="bug__title">Масштабирование пальцем заблокировано на всех страницах</h3>
           </header>
@@ -274,12 +250,19 @@ user-scalable=no</code></pre>
                 сетка от этого не поедет: зум работает поверх неё.
               </p>
             </div>
+            <div class="bug__cell bug__cell--doubt">
+              <h4>Могло быть задумано</h4>
+              <p>
+                Такое ставят намеренно, чтобы «не разъезжалась» вёрстка при зуме. Решение
+                осознанное, но ценой доступности: на телефоне карточки команды набраны 15 px.
+              </p>
+            </div>
           </div>
         </article>
 
         <article class="bug" data-sev="S3">
           <header class="bug__head">
-            <span class="bug__id">QA-04</span>
+            <span class="bug__id">QA-03</span>
             <span class="bug__sev">S3</span>
             <h3 class="bug__title">Двадцать один заголовок h1 на одной странице</h3>
           </header>
@@ -313,12 +296,20 @@ user-scalable=no</code></pre>
                 тег — за структуру, и это разные вещи.
               </p>
             </div>
+            <div class="bug__cell bug__cell--doubt">
+              <h4>Могло быть задумано</h4>
+              <p>
+                Похоже на след сборки без дизайн-системы: каждый блок верстали отдельно,
+                «заголовок» всегда означал <code>h1</code>. Не злой умысел, а отсутствие
+                единого каркаса.
+              </p>
+            </div>
           </div>
         </article>
 
         <article class="bug" data-sev="S3">
           <header class="bug__head">
-            <span class="bug__id">QA-05</span>
+            <span class="bug__id">QA-04</span>
             <span class="bug__sev">S3</span>
             <h3 class="bug__title">Canonical со страницы вакансий ведёт на главную</h3>
           </header>
@@ -347,12 +338,19 @@ user-scalable=no</code></pre>
                 у неё свой заголовок, свои описания направлений и своя аудитория.
               </p>
             </div>
+            <div class="bug__cell bug__cell--doubt">
+              <h4>Могло быть задумано</h4>
+              <p>
+                Вероятнее всего, тег скопирован из общего шаблона вместе с заголовком и не
+                менялся. Проверяется за секунду: у главной canonical правильный.
+              </p>
+            </div>
           </div>
         </article>
 
         <article class="bug" data-sev="S3">
           <header class="bug__head">
-            <span class="bug__id">QA-06</span>
+            <span class="bug__id">QA-05</span>
             <span class="bug__sev">S3</span>
             <h3 class="bug__title">Три разных числа лет лидерства на соседних экранах</h3>
           </header>
@@ -387,12 +385,20 @@ user-scalable=no</code></pre>
                 Правило простое — если цифра встречается дважды, она должна считаться, а не набираться.
               </p>
             </div>
+            <div class="bug__cell bug__cell--doubt">
+              <h4>Могло быть задумано</h4>
+              <p>
+                Это два разных утверждения: «7 лет лидер web-разработки» и «6 лет первые
+                в Рейтинге Байнета». Разные метрики — но «8 лет» рядом с ними на той же
+                странице всё равно читается как четвёртая версия.
+              </p>
+            </div>
           </div>
         </article>
 
         <article class="bug" data-sev="S4">
           <header class="bug__head">
-            <span class="bug__id">QA-07</span>
+            <span class="bug__id">QA-06</span>
             <span class="bug__sev">S4</span>
             <h3 class="bug__title">Комментарий разработчика остался в продакшене</h3>
           </header>
@@ -425,6 +431,13 @@ document.querySelector('#video').outerHTML</code></pre>
                 а заметка переезжает в комментарий шаблона.
               </p>
             </div>
+            <div class="bug__cell bug__cell--doubt">
+              <h4>Могло быть задумано</h4>
+              <p>
+                Заметка адресована разработчику, а не посетителю: в ней честно написано,
+                почему нельзя просто убрать <code>id</code>. Полезная мысль, но не в проде.
+              </p>
+            </div>
           </div>
         </article>
 
@@ -444,29 +457,21 @@ document.querySelector('#video').outerHTML</code></pre>
       <p class="eyebrow">04 · Фикс</p>
       <h2 class="sec__h">Эта страница — тот же продукт, но после правок</h2>
       <p class="sec__lead">
-        Смысл не в том, чтобы показать красивую вёрстку. Смысл в том, что все семь находок здесь закрыты,
+        Смысл не в том, чтобы показать красивую вёрстку. Смысл в том, что все шесть находок здесь закрыты,
         и это проверяется тем же способом, каким я нашёл их у вас.
       </p>
 
       <div class="fixes">
         <div class="fix">
-          <span class="fix__from">QA-01 · вес</span>
+          <span class="fix__from">QA-01 · вес и картинки</span>
           <h3>16 МБ → <span data-live="weight">— КБ</span></h3>
           <p>
-            Один шрифт с кириллицей, локально, три начертания. Никаких изображений в разметке:
-            вся графика — CSS и SVG, они сжимаются до единиц килобайт.
+            Ни одной растровой картинки: диаграммы нарисованы кодом, шрифт один и сжат
+            под кириллицу. Правило простое — если элемент можно нарисовать, его не нужно скачивать.
           </p>
         </div>
         <div class="fix">
-          <span class="fix__from">QA-02 · картинки</span>
-          <h3>Ноль растровых изображений</h3>
-          <p>
-            Диаграммы и иконки нарисованы кодом. Фотография одна и уже сжата под свой слот.
-            Правило простое: если элемент можно нарисовать, его не нужно скачивать.
-          </p>
-        </div>
-        <div class="fix">
-          <span class="fix__from">QA-03 · зум</span>
+          <span class="fix__from">QA-02 · зум</span>
           <h3>Масштабирование разрешено</h3>
           <p>
             <code>width=device-width, initial-scale=1</code> и ничего больше. Текст увеличен
@@ -474,15 +479,15 @@ document.querySelector('#video').outerHTML</code></pre>
           </p>
         </div>
         <div class="fix">
-          <span class="fix__from">QA-04 · структура</span>
+          <span class="fix__from">QA-03 · структура</span>
           <h3>Один h1, дальше по уровням</h3>
           <p>
-            Один <code>h1</code>, семь <code>h2</code> по числу разделов, <code>h3</code> внутри.
+            Один <code>h1</code>, шесть <code>h2</code> по числу разделов, <code>h3</code> внутри.
             Ни одного пропуска уровня. Это проверяет тот же скрипт, что в первой таблице.
           </p>
         </div>
         <div class="fix">
-          <span class="fix__from">QA-05 · мета</span>
+          <span class="fix__from">QA-04 · мета</span>
           <h3>Canonical на себя, og на себя</h3>
           <p>
             Заголовок, описание, canonical и og-теги описывают именно эту страницу.
@@ -490,7 +495,7 @@ document.querySelector('#video').outerHTML</code></pre>
           </p>
         </div>
         <div class="fix">
-          <span class="fix__from">QA-06 · числа</span>
+          <span class="fix__from">QA-05 · числа</span>
           <h3>Все числа считаются</h3>
           <p>
             Метрики в таблице замерены скриптом. Вес, заголовки, alt — берутся из документа.
@@ -498,7 +503,7 @@ document.querySelector('#video').outerHTML</code></pre>
           </p>
         </div>
         <div class="fix">
-          <span class="fix__from">QA-07 · исходник</span>
+          <span class="fix__from">QA-06 · исходник</span>
           <h3>Исходник чистый</h3>
           <p>
             Ни одного комментария-заметки в собранной странице. Скрипты и стили — отдельными файлами,
@@ -665,7 +670,7 @@ document.querySelector('#video').outerHTML</code></pre>
       <p class="eyebrow eyebrow--light">07 · Связь</p>
       <h2 class="sec__h">Один разговор, и вы поймёте, подхожу ли я</h2>
       <p class="sec__lead">
-        Если из семи находок хотя бы три для вас новость, нам стоит поговорить. Если все семь известны
+        Если из шести находок хотя бы три для вас новость, нам стоит поговорить. Если все шесть известны
         и стоят в бэклоге — тем более: я хочу работать там, где это уже понимают.
       </p>
 

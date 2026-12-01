@@ -250,7 +250,7 @@ html, body {
 
   <section class="sec">
     <p class="lead">
-      Разобрал страницу вакансий newsite.by как чужой продукт и нашёл семь дефектов.
+      Разобрал страницу вакансий newsite.by как чужой продукт и нашёл шесть дефектов.
       <strong>Каждый воспроизводится за полминуты в браузере</strong>, у каждого есть причина и фикс.
       Страница, которую вы читаете сейчас в браузере, — тот же продукт после правок: 0,2 МБ вместо 16 МБ,
       один заголовок h1 вместо двадцати одного, зум не заблокирован.
@@ -258,69 +258,63 @@ html, body {
   </section>
 
   <section class="sec">
-    <h2 class="sec__h">Семь находок на странице вакансий</h2>
+    <h2 class="sec__h">Шесть находок на странице вакансий</h2>
     <div class="finds">
 
       <div class="find">
         <div class="find__top"><span class="find__id">QA-01</span><span class="find__sev find__sev--s2">S2</span></div>
-        <h3 class="find__t">Страница отдаёт 16 МБ</h3>
+        <h3 class="find__t">12 МБ лишних изображений</h3>
         <p class="find__d">
-          91 запрос, из них 14,6 МБ — изображения. Постер видео в герое весит 4,1 МБ и лежит PNG,
-          хотя это фотография. Фикс: WebP, <code>srcset</code>, бюджет на страницу в сборке.
+          Три аватара из пятнадцати не масштабированы: 2013, 3021 и 4021 px в слот 456.
+          Остальные двенадцать укладываются в 576–1023. Плюс <code>playx2.png</code> —
+          PNG на 4,1 МБ, дважды. Фикс: прогнать три файла тем же ресайзом, play — в WebP.
         </p>
       </div>
 
       <div class="find">
         <div class="find__top"><span class="find__id">QA-02</span><span class="find__sev find__sev--s2">S2</span></div>
-        <h3 class="find__t">Аватар 4021 px в слот 456 px</h3>
-        <p class="find__d">
-          <code>naturalWidth</code> — 4021, на экране 456. По площади 78-кратный запас: 16,2 млн
-          пикселей на файл. Фикс: <code>srcset</code> на 456/912/1368 px — 40–60 КБ вместо мегабайт.
-        </p>
-      </div>
-
-      <div class="find">
-        <div class="find__top"><span class="find__id">QA-03</span><span class="find__sev find__sev--s2">S2</span></div>
         <h3 class="find__t">Зум заблокирован на всех страницах</h3>
         <p class="find__d">
           <code>user-scalable=no</code> вместе с жёсткими <code>minimum-scale</code> и
-          <code>maximum-scale</code>. Провал WCAG 1.4.4: человек со слабым зрением не увеличит текст.
+          <code>maximum-scale</code>. Провал WCAG 1.4.4: человек со слабым зрением не увеличит
+          текст в карточках команды.
+        </p>
+      </div>
+
+            <div class="find">
+        <div class="find__top"><span class="find__id">QA-03</span><span class="find__sev">S3</span></div>
+        <h3 class="find__t">21 заголовок h1 на одной странице</h3>
+        <p class="find__d">
+          Каждая секция свёрстана <code>h1</code>, имена в модальных окнах тоже.
+          Скринридер слышит двадцать одну равнозначную тему. Фикс: один <code>h1</code>,
+          секции — <code>h2</code>.
         </p>
       </div>
 
       <div class="find">
         <div class="find__top"><span class="find__id">QA-04</span><span class="find__sev">S3</span></div>
-        <h3 class="find__t">21 заголовок h1 на одной странице</h3>
+        <h3 class="find__t">Canonical ведёт на главную</h3>
         <p class="find__d">
-          Каждая секция свёрстана <code>h1</code>, имена в модальных окнах тоже. Скринридер слышит
-          двадцать одну равнозначную тему. Фикс: один <code>h1</code>, секции — <code>h2</code>.
+          Со страницы вакансий <code>link[rel=canonical]</code> указывает на «/».
+          Страница сообщает поисковику, что её копия — главная. Фикс: canonical на саму страницу.
         </p>
       </div>
 
       <div class="find">
         <div class="find__top"><span class="find__id">QA-05</span><span class="find__sev">S3</span></div>
-        <h3 class="find__t">Canonical ведёт на главную</h3>
+        <h3 class="find__t">Три числа лет лидерства</h3>
         <p class="find__d">
-          Со страницы вакансий <code>link[rel=canonical]</code> указывает на «/». Страница сообщает
-          поисковику, что её копия — главная. Фикс: canonical на саму страницу.
+          В герое «7 лет подряд*», сноска под ним «6 лет первые», ниже баннер «8 лет подряд»,
+          на вакансиях «пять лет». Фикс: один источник правды, цифра считается.
         </p>
       </div>
 
       <div class="find">
-        <div class="find__top"><span class="find__id">QA-06</span><span class="find__sev">S3</span></div>
-        <h3 class="find__t">Три разных числа лет лидерства</h3>
-        <p class="find__d">
-          На главной «7 лет», «8 лет» и «6 лет первые»; на вакансиях «пять лет». Число живёт в шести
-          местах разметки. Фикс: один источник правды, цифра считается, а не набирается.
-        </p>
-      </div>
-
-      <div class="find">
-        <div class="find__top"><span class="find__id">QA-07</span><span class="find__sev">S4</span></div>
+        <div class="find__top"><span class="find__id">QA-06</span><span class="find__sev">S4</span></div>
         <h3 class="find__t">Комментарий разработчика в продакшене</h3>
         <p class="find__d">
-          «Нужно удалить id из-за стиля (width: 100vw), но на нем завязана логика в js» — в HTML
-          видео на странице вакансий. Заметка честная, но её видят все посетители.
+          «Нужно удалить id из-за стиля (width: 100vw), но на нем завязана логика в js» —
+          в HTML видео на странице вакансий. Заметка честная, но её видят все посетители.
         </p>
       </div>
 
@@ -444,7 +438,7 @@ html, body {
       не вёл — поэтому они в колонке «база», а не «проверено». 1С и Java-стек не знаю.
       <br><br>
       Взамен приношу то, что видно на этой странице: привычку доводить находку до фикса и проверять
-      утверждение, прежде чем его написать. Семь дефектов выше — не подборка вдохновляющих цитат,
+      утверждение, прежде чем его написать. Шесть дефектов выше — не подборка вдохновляющих цитат,
       а протокол замеров, который можно воспроизвести.
     </p>
   </section>

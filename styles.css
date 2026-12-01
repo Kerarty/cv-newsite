@@ -633,6 +633,16 @@ code {
   padding-left: var(--s2);
 }
 .bug__cell--fix h4 { color: var(--yellow); }
+.bug__cell--doubt {
+  border-left: 2px solid #4d5368;
+  padding-left: var(--s2);
+}
+.bug__cell--doubt h4 { color: #9aa0b4; }
+.bug__cell--doubt p { color: #aeb3c4; font-style: italic; }
+.bug__cell--doubt code {
+  background: rgba(255, 255, 255, 0.1);
+  color: #cfd3e0;
+}
 .bug__cell--fix p { color: #d8dbe6; }
 .bug__cell--fix code {
   color: var(--yellow);
