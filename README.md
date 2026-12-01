@@ -5,7 +5,7 @@
 **Кандидат:** Ярослав Кукар · Минск · [kukar.yar@gmail.com](mailto:kukar.yar@gmail.com) ·
 [t.me/Kerarty](https://t.me/Kerarty) · [github.com/Kerarty](https://github.com/Kerarty)
 
-**Живая версия:** https://kerarty.github.io/cv-newsite/
+**Живая версия:** https://kerarty.github.io/cv-newsite/ · **PDF:** https://kerarty.github.io/cv-newsite/resume.pdf
 
 ---
 
@@ -162,7 +162,6 @@ node scripts/shoot.mjs --pdf resume.pdf --url print.html
 
 ## Что дальше
 
-1. Заменить `[URL]` в письмах на живой адрес (GitHub Pages или домен).
-2. Проверить, нужен ли договор между БГУИР и компанией для практики.
-3. Узнать точные даты сессии по учебному плану и держать их под рукой.
-4. Отправить письмо `01-email-hr.md` на `hr@newsite.by` с `resume.pdf` во вложении.
+1. Проверить, нужен ли договор между БГУИР и компанией для практики.
+2. Узнать точные даты сессии по учебному плану и держать их под рукой.
+3. Отправить письмо `01-email-hr.md` на `hr@newsite.by` с `resume.pdf` во вложении.
