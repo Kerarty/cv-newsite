@@ -1,0 +1,140 @@
+{
+  "measuredAt": "2026-12-01T19:27:32.649Z",
+  "viewport": "width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no",
+  "url": "https://www.newsite.by/about/vacancies/",
+  "title": "Работа в компании NewIT наши вакансии",
+  "titleLen": 37,
+  "descriptionLen": 62,
+  "lang": "ru",
+  "canonical": "https://www.newsite.by/",
+  "ogImage": "https://www.newsite.by/local/assets/images/src/logo.png",
+  "requests": 91,
+  "totalKB": 16413,
+  "totalMB": 16,
+  "byInitiatorKB": {
+    "link": 101,
+    "script": 542,
+    "img": 14943,
+    "video": 148,
+    "css": 678,
+    "xmlhttprequest": 0,
+    "other": 1
+  },
+  "imagesKB": 15223,
+  "imagesCount": 84,
+  "biggestImage": {
+    "src": "team_angelina_2.jpg",
+    "w": 4021,
+    "h": 4021
+  },
+  "topAssets": [
+    {
+      "file": "playx2.png",
+      "type": "img",
+      "KB": 4192
+    },
+    {
+      "file": "team_alexandra_2.jpg",
+      "type": "img",
+      "KB": 3628
+    },
+    {
+      "file": "team_angelina_2.jpg",
+      "type": "img",
+      "KB": 2722
+    },
+    {
+      "file": "team_ivan_2.jpg",
+      "type": "img",
+      "KB": 528
+    },
+    {
+      "file": "team_nikita_2.png",
+      "type": "img",
+      "KB": 484
+    },
+    {
+      "file": "designthinkingg.jpg",
+      "type": "img",
+      "KB": 347
+    },
+    {
+      "file": "scripts.build.js",
+      "type": "script",
+      "KB": 325
+    },
+    {
+      "file": "team_andrey_2.jpg",
+      "type": "img",
+      "KB": 291
+    }
+  ],
+  "domContentLoaded": 1126,
+  "loadEvent": 2684,
+  "domNodes": 1161,
+  "docHeight": 10301,
+  "h1": 21,
+  "h1texts": [
+    "Работа в New IT",
+    "Это быть частью крутых проектов",
+    "Это работать в направлениях",
+    "Это люди",
+    "Дарья",
+    "Ольга",
+    "Максим",
+    "Илья",
+    "Никита",
+    "Ангелина",
+    "Алина",
+    "Андрей",
+    "Александра",
+    "Яна",
+    "Антон",
+    "Иван",
+    "Мария",
+    "Дмитрий",
+    "Паша",
+    "Это work hard play hard",
+    "Открытые вакансии"
+  ],
+  "headings": 22,
+  "headingSkips": [],
+  "imgTotal": 84,
+  "imgsNoAlt": 0,
+  "imgsNoAltClass": [],
+  "links": 57,
+  "linksNoName": 1,
+  "buttons": 11,
+  "buttonsNoName": 0,
+  "duplicateIds": [
+    "a ×2",
+    "b ×2"
+  ],
+  "positiveTabindex": 0,
+  "skipLink": false,
+  "landmarks": {
+    "main": true,
+    "nav": 2,
+    "header": true,
+    "footer": true
+  },
+  "overflowX": false,
+  "scrollWidth": 1440,
+  "innerWidth": 1440,
+  "lazyImages": 70,
+  "loadedBeforeScroll": 34,
+  "loadedBelowFold": [
+    1798,
+    1815,
+    1810,
+    1806,
+    3726,
+    3722,
+    3725,
+    3722,
+    7232,
+    7232,
+    7232,
+    7232
+  ]
+}

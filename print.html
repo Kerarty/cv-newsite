@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Ярослав Кукар — тестировщик ПО · резюме</title>
+<style>
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('assets/fonts/inter-cyrillic-400.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('assets/fonts/inter-latin-400.woff2') format('woff2');
+  unicode-range: U+0000-00FF;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('assets/fonts/inter-cyrillic-700.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('assets/fonts/inter-latin-700.woff2') format('woff2');
+  unicode-range: U+0000-00FF;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url('assets/fonts/inter-cyrillic-900.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url('assets/fonts/inter-latin-900.woff2') format('woff2');
+  unicode-range: U+0000-00FF;
+}
+
+@page { size: A4; margin: 14mm 15mm; }
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  color: #151823;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.sheet {
+  width: 182mm;
+  margin: 0 auto;
+  font-size: 10.8pt;
+  line-height: 1.6;
+}
+
+/* ---------- шапка ---------- */
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8mm;
+  padding-bottom: 3.5mm;
+  border-bottom: 2px solid #151823;
+  margin-bottom: 4mm;
+}
+.head__name {
+  font-size: 28pt;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin: 0 0 1.6mm;
+}
+.head__role {
+  font-size: 11.5pt;
+  font-weight: 700;
+  color: #5700e5;
+  margin: 0 0 1.2mm;
+}
+.head__line {
+  font-size: 8.6pt;
+  color: #4a4d5c;
+  margin: 0;
+}
+.head__contact {
+  text-align: right;
+  font-size: 8.6pt;
+  line-height: 1.65;
+  color: #4a4d5c;
+  white-space: nowrap;
+}
+.head__contact a { color: #151823; text-decoration: none; }
+.head__badge {
+  display: inline-block;
+  background: #fff200;
+  color: #151823;
+  font-size: 6.6pt;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 1mm 2mm;
+  margin-bottom: 1.5mm;
+}
+
+/* ---------- секции ---------- */
+.sec { margin-bottom: 9mm; }
+.sec__h {
+  font-size: 8.2pt;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #5700e5;
+  margin: 0 0 3mm;
+  padding-bottom: 1mm;
+  border-bottom: 1px solid #c9c5b4;
+}
+
+.lead {
+  font-size: 11pt;
+  line-height: 1.52;
+  margin: 0 0 3mm;
+}
+.lead strong { font-weight: 700; }
+
+/* ---------- находки ---------- */
+.finds { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm 6mm; }
+.find { break-inside: avoid; }
+.find__top {
+  display: flex;
+  align-items: baseline;
+  gap: 1.6mm;
+  margin-bottom: 0.7mm;
+}
+.find__id {
+  font-size: 6.6pt;
+  font-weight: 900;
+  color: #5700e5;
+  letter-spacing: 0.04em;
+}
+.find__sev {
+  font-size: 5.9pt;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  padding: 0.2mm 1.2mm;
+  border: 0.4pt solid #151823;
+}
+.find__sev--s2 { background: #fff200; }
+.find__t { font-weight: 700; font-size: 9.8pt; line-height: 1.3; margin: 0 0 1mm; }
+.find__d { font-size: 9.4pt; line-height: 1.52; color: #3d4050; margin: 0; }
+.find__d code {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.92em;
+  background: #f0efdd;
+  padding: 0 0.6mm;
+}
+
+/* ---------- матрица ---------- */
+.skills { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0 4mm; }
+.skills__k { font-size: 6.8pt; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: #5700e5; margin: 0 0 1.2mm; }
+.skills ul { margin: 0; padding: 0; list-style: none; }
+.skills li {
+  font-size: 9.6pt;
+  line-height: 1.48;
+  padding: 1.7mm 0;
+  border-bottom: 0.3pt solid #dcd8c7;
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5mm;
+}
+.skills li:last-child { border-bottom: 0; }
+.lv { font-size: 6pt; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; }
+.lv--ok { color: #5700e5; }
+.lv--mid { color: #5a5d6c; }
+.lv--no { color: #8b8e9c; }
+
+/* ---------- проекты ---------- */
+.projects { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0 4mm; }
+.proj { break-inside: avoid; }
+.proj__k { font-size: 6pt; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: #6a6d7d; margin: 0 0 0.6mm; }
+.proj__t { font-size: 9.8pt; font-weight: 700; line-height: 1.28; margin: 0 0 0.6mm; }
+.proj__d { font-size: 9.3pt; line-height: 1.5; color: #3d4050; margin: 0; }
+
+/* ---------- план ---------- */
+.plan { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0 4mm; }
+.plan__k { font-size: 6.8pt; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: #5700e5; margin: 0 0 1mm; }
+.plan ul { margin: 0; padding-left: 3.4mm; }
+.plan li { font-size: 9.5pt; line-height: 1.5; margin-bottom: 2.1mm; color: #3d4050; }
+
+/* ---------- честность ---------- */
+.honest {
+  border-left: 1.6pt solid #5700e5;
+  padding-left: 3.5mm;
+  font-size: 9.7pt;
+  line-height: 1.45;
+  color: #3d4050;
+  margin: 0;
+}
+.honest strong { color: #151823; }
+
+/* ---------- футер ---------- */
+.foot {
+  margin-top: 3mm;
+  padding-top: 2mm;
+  border-top: 1px solid #151823;
+  font-size: 6.6pt;
+  color: #6a6d7d;
+  display: flex;
+  justify-content: space-between;
+  gap: 4mm;
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <header class="head">
+    <div>
+      <span class="head__badge">Отклик · тестировщик ПО · New IT</span>
+      <h1 class="head__name">Ярослав Кукар</h1>
+      <p class="head__role">Тестировщик ПО · ручное тестирование, приёмка API, автотесты</p>
+      <p class="head__line">Минск · полная занятость с первого дня · БГУИР, ФИТУ, 4 курс, выпуск 2027</p>
+    </div>
+    <div class="head__contact">
+      +375 44 783-84-89<br>
+      kukar.yar@gmail.com<br>
+      t.me/Kerarty<br>
+      github.com/Kerarty
+    </div>
+  </header>
+
+  <section class="sec">
+    <p class="lead">
+      Разобрал страницу вакансий newsite.by как чужой продукт и нашёл семь дефектов.
+      <strong>Каждый воспроизводится за полминуты в браузере</strong>, у каждого есть причина и фикс.
+      Страница, которую вы читаете сейчас в браузере, — тот же продукт после правок: 0,2 МБ вместо 16 МБ,
+      один заголовок h1 вместо двадцати одного, зум не заблокирован.
+    </p>
+  </section>
+
+  <section class="sec">
+    <h2 class="sec__h">Семь находок на странице вакансий</h2>
+    <div class="finds">
+
+      <div class="find">
+        <div class="find__top"><span class="find__id">QA-01</span><span class="find__sev find__sev--s2">S2</span></div>
+        <h3 class="find__t">Страница отдаёт 16 МБ</h3>
+        <p class="find__d">
+          91 запрос, из них 14,6 МБ — изображения. Постер видео в герое весит 4,1 МБ и лежит PNG,
+          хотя это фотография. Фикс: WebP, <code>srcset</code>, бюджет на страницу в сборке.
+        </p>
+      </div>
+
+      <div class="find">
+        <div class="find__top"><span class="find__id">QA-02</span><span class="find__sev find__sev--s2">S2</span></div>
+        <h3 class="find__t">Аватар 4021 px в слот 456 px</h3>
+        <p class="find__d">
+          <code>naturalWidth</code> — 4021, на экране 456. По площади 78-кратный запас: 16,2 млн
+          пикселей на файл. Фикс: <code>srcset</code> на 456/912/1368 px — 40–60 КБ вместо мегабайт.
+        </p>
+      </div>
+
+      <div class="find">
+        <div class="find__top"><span class="find__id">QA-03</span><span class="find__sev find__sev--s2">S2</span></div>
+        <h3 class="find__t">Зум заблокирован на всех страницах</h3>
+        <p class="find__d">
+          <code>user-scalable=no</code> вместе с жёсткими <code>minimum-scale</code> и
+          <code>maximum-scale</code>. Провал WCAG 1.4.4: человек со слабым зрением не увеличит текст.
+        </p>
+      </div>
+
+      <div class="find">
+        <div class="find__top"><span class="find__id">QA-04</span><span class="find__sev">S3</span></div>
+        <h3 class="find__t">21 заголовок h1 на одной странице</h3>
+        <p class="find__d">
+          Каждая секция свёрстана <code>h1</code>, имена в модальных окнах тоже. Скринридер слышит
+          двадцать одну равнозначную тему. Фикс: один <code>h1</code>, секции — <code>h2</code>.
+        </p>
+      </div>
+
+      <div class="find">
+        <div class="find__top"><span class="find__id">QA-05</span><span class="find__sev">S3</span></div>
+        <h3 class="find__t">Canonical ведёт на главную</h3>
+        <p class="find__d">
+          Со страницы вакансий <code>link[rel=canonical]</code> указывает на «/». Страница сообщает
+          поисковику, что её копия — главная. Фикс: canonical на саму страницу.
+        </p>
+      </div>
+
+      <div class="find">
+        <div class="find__top"><span class="find__id">QA-06</span><span class="find__sev">S3</span></div>
+        <h3 class="find__t">Три разных числа лет лидерства</h3>
+        <p class="find__d">
+          На главной «7 лет», «8 лет» и «6 лет первые»; на вакансиях «пять лет». Число живёт в шести
+          местах разметки. Фикс: один источник правды, цифра считается, а не набирается.
+        </p>
+      </div>
+
+      <div class="find">
+        <div class="find__top"><span class="find__id">QA-07</span><span class="find__sev">S4</span></div>
+        <h3 class="find__t">Комментарий разработчика в продакшене</h3>
+        <p class="find__d">
+          «Нужно удалить id из-за стиля (width: 100vw), но на нем завязана логика в js» — в HTML
+          видео на странице вакансий. Заметка честная, но её видят все посетители.
+        </p>
+      </div>
+
+      <div class="find">
+        <div class="find__top"><span class="find__id">СВОДКА</span></div>
+        <h3 class="find__t">Чем это подтверждается</h3>
+        <p class="find__d">
+          Все замеры сняты скриптом <code>audit/measure.mjs</code> 1 декабря 2026 года, холодный
+          кэш, 1440×900, headless Edge. Сырые данные лежат в <code>audit/data/</code>: можно
+          перезапустить и сверить каждую цифру.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2 class="sec__h">Что умею: три честных уровня</h2>
+    <div class="skills">
+      <div>
+        <h3 class="skills__k">Проверено работой</h3>
+        <ul>
+          <li><span>Ручное тестирование</span><span class="lv lv--ok">да</span></li>
+          <li><span>Приёмка REST API</span><span class="lv lv--ok">да</span></li>
+          <li><span>Баг-репорты с репро</span><span class="lv lv--ok">да</span></li>
+          <li><span>Автотесты (194 и 237)</span><span class="lv lv--ok">да</span></li>
+          <li><span>Вёрстка и семантика</span><span class="lv lv--ok">да</span></li>
+          <li><span>DevTools, Performance</span><span class="lv lv--ok">да</span></li>
+          <li><span>Доступность: alt, фокус</span><span class="lv lv--ok">да</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="skills__k">База есть</h3>
+        <ul>
+          <li><span>Playwright, Cypress</span><span class="lv lv--mid">база</span></li>
+          <li><span>Нагрузка, JMeter</span><span class="lv lv--mid">база</span></li>
+          <li><span>Мобильное тестирование</span><span class="lv lv--mid">база</span></li>
+          <li><span>Постман, моки</span><span class="lv lv--mid">база</span></li>
+          <li><span>Битрикс24: задачи, CRM</span><span class="lv lv--mid">база</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="skills__k">Не умею, скажу прямо</h3>
+        <ul>
+          <li><span>Тестирование 1С</span><span class="lv lv--no">план</span></li>
+          <li><span>Автоматизация на Java</span><span class="lv lv--no">план</span></li>
+          <li><span>Нагрузка на проде</span><span class="lv lv--no">план</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2 class="sec__h">Три вещи, которые можно открыть сейчас</h2>
+    <div class="projects">
+      <div class="proj">
+        <h3 class="proj__k">Python · API</h3>
+        <p class="proj__t">Приёмочные проверки HSM</p>
+        <p class="proj__d">
+          Скрипты отправки показаний датчиков через REST API. Расхождения реального API со
+          спецификацией оформлены как баг-репорты: обязательность «опциональных» полей, коды типов,
+          формат byte-array. github.com/Kerarty/hsm-qa-scripts
+        </p>
+      </div>
+      <div class="proj">
+        <h3 class="proj__k">TypeScript · SDK</h3>
+        <p class="proj__t">194 теста против чужих контрактов</p>
+        <p class="proj__d">
+          SDK для playable-рекламы. Требования 11 рекламных сетей сведены в один фасад, приёмка стала
+          проверкой сборки: релиз падает, если креатив нарушает правила сети.
+          github.com/Kerarty/playble-ads
+        </p>
+      </div>
+      <div class="proj">
+        <h3 class="proj__k">Python · разбор</h3>
+        <p class="proj__t">Аудит чужого харнеса</p>
+        <p class="proj__d">
+          Правила противоречат друг другу, единственный автоматический гейт всегда возвращает ноль,
+          ночной режим на этом сигнале деплоит в прод. Пять главных проблем с предложениями.
+          github.com/Kerarty/procura-harness-review
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2 class="sec__h">Первые три месяца</h2>
+    <div class="plan">
+      <div>
+        <h3 class="plan__k">Дни 1–30 · понять</h3>
+        <ul>
+          <li>Карта сайтов студии: что на одной платформе, что на разных.</li>
+          <li>Пять направлений из вакансий и что у каждого считается нормой.</li>
+          <li>Чек-лист релиза в том виде, в котором его будут выполнять.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="plan__k">Дни 31–60 · починить</h3>
+        <ul>
+          <li>Бюджет веса страницы, проверка в сборке.</li>
+          <li>Доступность: зум, alt, заголовки, фокус.</li>
+          <li>Регресс на то, что уже ломалось.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="plan__k">Дни 61–90 · закрепить</h3>
+        <ul>
+          <li>Проверки в CI: вес, h1, alt, canonical.</li>
+          <li>Один отчёт, который читают, без дашборда ради дашборда.</li>
+          <li>Передача: чек-листы, чтобы не начинать с нуля.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2 class="sec__h">Чего у меня нет</h2>
+    <p class="honest">
+      <strong>Коммерческого стажа в QA нет.</strong> Есть учебные и личные проекты, публичные
+      репозитории и артефакты, которые можно открыть. Playwright и Cypress разбирал сам, в работе
+      не вёл — поэтому они в колонке «база», а не «проверено». 1С и Java-стек не знаю.
+      <br><br>
+      Взамен приношу то, что видно на этой странице: привычку доводить находку до фикса и проверять
+      утверждение, прежде чем его написать. Семь дефектов выше — не подборка вдохновляющих цитат,
+      а протокол замеров, который можно воспроизвести.
+    </p>
+  </section>
+
+  <footer class="foot">
+    <span>Ярослав Кукар · Минск · 2026</span>
+    <span>Отклик на вакансию тестировщика в New IT · hr@newsite.by</span>
+  </footer>
+
+</div>
+</body>
+</html>

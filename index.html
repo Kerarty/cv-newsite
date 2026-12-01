@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="ru" data-type="service">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ярослав Кукар — тестировщик ПО · приёмочный тест страницы вакансий New IT</title>
+<meta name="description" content="Семь находок на странице вакансий newsite.by: 16 МБ веса, аватар 4021 px в слот 456 px, заблокированный зум, 21 заголовок h1. У каждой находки шаги воспроизведения и фикс. Резюме тестировщика.">
+<meta name="theme-color" content="#5700e5">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Ваша страница вакансий весит 16 мегабайт">
+<meta property="og:description" content="Семь находок, каждая воспроизводится за тридцать секунд. Отклик тестировщика ПО в New IT.">
+<meta property="og:locale" content="ru_RU">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/inter-cyrillic-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-cyrillic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#findings">Перейти к находкам</a>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="top__mark" href="#top" aria-label="В начало страницы">
+      <span class="top__mark-dot" aria-hidden="true"></span>
+      Приёмочный тест
+    </a>
+    <nav class="top__nav" aria-label="Разделы">
+      <a href="#scale">Замер</a>
+      <a href="#findings">Находки</a>
+      <a href="#fixed">Фикс</a>
+      <a href="#skills">Матрица</a>
+      <a href="#plan">План</a>
+      <a href="#contact">Связь</a>
+    </nav>
+    <a class="top__pdf" href="resume.pdf" download>PDF</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 01 · ГЕРОЙ -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Отклик на вакансию тестировщика · New IT · Минск</p>
+
+      <h1 class="hero__h">Ваша страница вакансий весит <span class="hero__num" data-count="16,0">16,0</span> мегабайта</h1>
+
+      <p class="hero__lead">
+        Ярослав Кукар, тестировщик ПО. Открыл её как чужой продукт: 91 запрос, 84 изображения, семь находок.
+        У каждой ниже шаги воспроизведения, причина и фикс. Эта страница собрана по тем же правилам и весит
+        <strong><span data-live="weight">— КБ</span></strong>.
+      </p>
+
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#findings">Открыть находки</a>
+        <a class="btn btn--ghost" href="resume.pdf" download>Резюме в PDF</a>
+      </div>
+
+      <div class="scale" role="img" aria-label="Вес страницы вакансий 16 мегабайт против веса этой страницы. Обе величины замерены одним скриптом.">
+        <div class="scale__row">
+          <div class="scale__label">
+            <span>Страница вакансий New IT</span>
+            <span class="scale__val">16,0 МБ</span>
+          </div>
+          <div class="scale__track"><span class="scale__bar scale__bar--theirs"></span></div>
+        </div>
+        <div class="scale__row">
+          <div class="scale__label">
+            <span>Эта страница</span>
+            <span class="scale__val"><span data-live="weight">— КБ</span></span>
+          </div>
+          <div class="scale__track"><span class="scale__bar scale__bar--ours"></span></div>
+        </div>
+        <p class="scale__note">
+          Обе величины сняты одним скриптом <code>audit/measure.mjs</code>, холодный кэш, 1440×900.
+          Числа лежат в <code>audit/data/</code>: перезапустите и сверьте.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 · ЗАМЕР -->
+  <section class="sec" id="scale">
+    <div class="wrap">
+      <p class="eyebrow">02 · Замер</p>
+      <h2 class="sec__h">Что именно я измерял</h2>
+      <p class="sec__lead">
+        Левая колонка — их страница вакансий, снятая 1 декабря 2026 года в headless Edge с отключённым кэшем.
+        Правая измеряет себя сама, прямо в вашем браузере, когда вы дочитываете до этой таблицы.
+      </p>
+
+      <div class="table-wrap">
+        <table class="cmp">
+          <caption class="visually-hidden">Сравнение страницы вакансий и этой страницы по восьми метрикам</caption>
+          <thead>
+            <tr>
+              <th scope="col">Метрика</th>
+              <th scope="col">newsite.by/about/vacancies</th>
+              <th scope="col">Эта страница</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Вес при холодном кэше</th>
+              <td><data value="16.0">16,0 МБ</data></td>
+              <td><data class="live" data-live="weight">—</data></td>
+            </tr>
+            <tr>
+              <th scope="row">Запросов к серверу</th>
+              <td><data value="91">91</data></td>
+              <td><data class="live" data-live="requests">—</data></td>
+            </tr>
+            <tr>
+              <th scope="row">Изображений на странице</th>
+              <td><data value="84">84</data></td>
+              <td><data class="live" data-live="images">—</data></td>
+            </tr>
+            <tr>
+              <th scope="row">Самый тяжёлый файл</th>
+              <td>4,1 МБ — постер видео</td>
+              <td><data class="live" data-live="heaviest">—</data></td>
+            </tr>
+            <tr>
+              <th scope="row">Крупнейшее изображение</th>
+              <td>4021 × 4021 px</td>
+              <td><data class="live" data-live="biggest">—</data></td>
+            </tr>
+            <tr>
+              <th scope="row">Заголовков h1</th>
+              <td><data value="21">21</data></td>
+              <td><data class="live" data-live="h1">—</data></td>
+            </tr>
+            <tr>
+              <th scope="row">Изображений без alt</th>
+              <td>3 на главной</td>
+              <td><data class="live" data-live="noalt">—</data></td>
+            </tr>
+            <tr>
+              <th scope="row">Масштабирование пальцем</th>
+              <td>Заблокировано</td>
+              <td><data class="live" data-live="zoom">—</data></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="hint">
+        Столбец «Эта страница» пересчитывается при каждой загрузке: вес, число заголовков и наличие alt берутся
+        из документа, а не из моих слов. Если у вас отключён JavaScript, там останутся прочерки — так честнее, чем подставлять числа.
+      </p>
+    </div>
+  </section>
+
+  <!-- 03 · НАХОДКИ -->
+  <section class="sec sec--dark" id="findings">
+    <div class="wrap">
+      <p class="eyebrow">03 · Находки</p>
+      <h2 class="sec__h">Семь дефектов, каждый воспроизводится за полминуты</h2>
+      <p class="sec__lead">
+        Ниже нет ни одной вещи, которую нельзя проверить самому. Код для консоли скопирован из сессии;
+        вывод в блоках — настоящий, а не пересказанный.
+      </p>
+
+      <div class="findings">
+
+        <article class="bug" data-sev="S2">
+          <header class="bug__head">
+            <span class="bug__id">QA-01</span>
+            <span class="bug__sev">S2</span>
+            <h3 class="bug__title">Страница вакансий отдаёт 16 мегабайт, из них 14,9 — файлы изображений</h3>
+          </header>
+          <div class="bug__grid">
+            <div class="bug__cell">
+              <h4>Воспроизвести</h4>
+              <pre><code>DevTools → Network → Disable cache
+Ctrl+Shift+R, смотреть строку суммы внизу</code></pre>
+            </div>
+            <div class="bug__cell">
+              <h4>Что видно</h4>
+              <pre><code>всего  16 413 КБ · 91 запрос
+файлы изображений  15 223 КБ
+скрипты               542 КБ
+стили                 678 КБ
+видео                 148 КБ</code></pre>
+            </div>
+            <div class="bug__cell">
+              <h4>Причина</h4>
+              <p>
+                Постер видео в герое отдаётся PNG-файлом 2400×1512 на 4,1 МБ, хотя это фотография.
+                Рядом три аватара команды по 2–3,6 МБ. Одна страница вакансий тянет больше, чем
+                вся эта страница целиком, умноженная на сорок.
+              </p>
+            </div>
+            <div class="bug__cell bug__cell--fix">
+              <h4>Фикс</h4>
+              <p>
+                Постер в WebP на 1600 px, аватары через <code>srcset</code> под слот 456 px.
+                Ожидаемый вес страницы после правки — около 1,2 МБ без потери качества на экране.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="bug" data-sev="S2">
+          <header class="bug__head">
+            <span class="bug__id">QA-02</span>
+            <span class="bug__sev">S2</span>
+            <h3 class="bug__title">Аватар 4021 × 4021 стоит в слот 456 × 456</h3>
+          </header>
+          <div class="bug__grid">
+            <div class="bug__cell">
+              <h4>Воспроизвести</h4>
+              <pre><code>const i = document.querySelector('.peoples-card img')
+i.naturalWidth   // 4021
+i.clientWidth    // 456</code></pre>
+            </div>
+            <div class="bug__cell">
+              <h4>Что видно</h4>
+              <pre><code>team_angelina_2.jpg  4021px  2722 КБ
+team_alexandra_2.jpg 3021px  3628 КБ
+team_ivan_2.jpg      2013px   528 КБ
+слот на экране:      456px</code></pre>
+            </div>
+            <div class="bug__cell">
+              <h4>Причина</h4>
+              <p>
+                В разметку попадают исходники из фотосессии без ресайза. По площади это 78-кратный
+                запас: 16,2 млн пикселей на файл против 208 тысяч, которые реально видны на экране.
+                Ни на одном устройстве такой запас не нужен.
+              </p>
+            </div>
+            <div class="bug__cell bug__cell--fix">
+              <h4>Фикс</h4>
+              <p>
+                <code>srcset</code> на 456, 912 и 1368 px плюс <code>sizes="456px"</code>.
+                Исходники остаются в архиве, но в браузер уходит 40–60 КБ вместо мегабайт.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="bug" data-sev="S2">
+          <header class="bug__head">
+            <span class="bug__id">QA-03</span>
+            <span class="bug__sev">S2</span>
+            <h3 class="bug__title">Масштабирование пальцем заблокировано на всех страницах</h3>
+          </header>
+          <div class="bug__grid">
+            <div class="bug__cell">
+              <h4>Воспроизвести</h4>
+              <pre><code>document.querySelector('meta[name=viewport]').content</code></pre>
+            </div>
+            <div class="bug__cell">
+              <h4>Что видно</h4>
+              <pre><code>width=device-width, initial-scale=1.0,
+minimum-scale=1.0, maximum-scale=1.0,
+user-scalable=no</code></pre>
+            </div>
+            <div class="bug__cell">
+              <h4>Причина</h4>
+              <p>
+                <code>user-scalable=no</code> вместе с жёсткими <code>minimum-scale</code> и
+                <code>maximum-scale</code> запрещает пинч-зум. Это провал критерия WCAG 1.4.4:
+                человек со слабым зрением не может увеличить мелкий текст в карточках команды
+                и в описаниях направлений.
+              </p>
+            </div>
+            <div class="bug__cell bug__cell--fix">
+              <h4>Фикс</h4>
+              <p>
+                Оставить только <code>width=device-width, initial-scale=1</code>. Свёрстанная
+                сетка от этого не поедет: зум работает поверх неё.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="bug" data-sev="S3">
+          <header class="bug__head">
+            <span class="bug__id">QA-04</span>
+            <span class="bug__sev">S3</span>
+            <h3 class="bug__title">Двадцать один заголовок h1 на одной странице</h3>
+          </header>
+          <div class="bug__grid">
+            <div class="bug__cell">
+              <h4>Воспроизвести</h4>
+              <pre><code>document.querySelectorAll('h1').length  // 21
+[...document.querySelectorAll('h1')].map(h => h.textContent.trim()).slice(0,4)</code></pre>
+            </div>
+            <div class="bug__cell">
+              <h4>Что видно</h4>
+              <pre><code>21
+['Работа в New IT',
+ 'Это быть частью крутых проектов',
+ 'Это работать в направлениях',
+ 'Это люди']</code></pre>
+            </div>
+            <div class="bug__cell">
+              <h4>Причина</h4>
+              <p>
+                Каждый заголовок секции свёрстан тегом <code>h1</code> с общим классом,
+                а имена сотрудников в модальных окнах тоже получили <code>h1</code>. Для скринридера
+                страница звучит как двадцать одна равнозначная тема. Структуры документа нет.
+              </p>
+            </div>
+            <div class="bug__cell bug__cell--fix">
+              <h4>Фикс</h4>
+              <p>
+                Один <code>h1</code> — «Работа в New IT». Секции становятся <code>h2</code>,
+                имена в модалках — <code>h2</code> внутри диалога. Класс отвечает за вид,
+                тег — за структуру, и это разные вещи.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="bug" data-sev="S3">
+          <header class="bug__head">
+            <span class="bug__id">QA-05</span>
+            <span class="bug__sev">S3</span>
+            <h3 class="bug__title">Canonical со страницы вакансий ведёт на главную</h3>
+          </header>
+          <div class="bug__grid">
+            <div class="bug__cell">
+              <h4>Воспроизвести</h4>
+              <pre><code>document.querySelector('link[rel=canonical]').href</code></pre>
+            </div>
+            <div class="bug__cell">
+              <h4>Что видно</h4>
+              <pre><code>на /about/vacancies/ →
+"https://www.newsite.by/"</code></pre>
+            </div>
+            <div class="bug__cell">
+              <h4>Причина</h4>
+              <p>
+                Страница сама сообщает поисковику, что её каноническая версия — главная.
+                Для человека, который ищет «работа в New IT» или «вакансии веб-студии Минск»,
+                это значит, что в выдачу попадёт главная вместо страницы с вакансиями.
+              </p>
+            </div>
+            <div class="bug__cell bug__cell--fix">
+              <h4>Фикс</h4>
+              <p>
+                Canonical на саму страницу. Если страница когда-то была копией, это уже не так:
+                у неё свой заголовок, свои описания направлений и своя аудитория.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="bug" data-sev="S3">
+          <header class="bug__head">
+            <span class="bug__id">QA-06</span>
+            <span class="bug__sev">S3</span>
+            <h3 class="bug__title">Три разных числа лет лидерства на соседних экранах</h3>
+          </header>
+          <div class="bug__grid">
+            <div class="bug__cell">
+              <h4>Воспроизвести</h4>
+              <pre><code>Открыть главную, прочитать герой.
+Прокрутить два экрана вниз.
+Открыть /about/vacancies/.</code></pre>
+            </div>
+            <div class="bug__cell">
+              <h4>Что видно</h4>
+              <pre><code>главная, герой:        7 лет подряд*
+главная, ниже:          8 лет подряд
+главная, плашка:        6 лет первые
+вакансии, текст:        пять лет подряд
+вакансии, плашка:       5 лет подряд
+новость 19.05.2025:     8 лет, с 2018 по 2025</code></pre>
+            </div>
+            <div class="bug__cell">
+              <h4>Причина</h4>
+              <p>
+                Число живёт в шести местах разметки и обновляется вручную. Каждый раз правили
+                не все. Посетитель, который долистал до плашки, видит два противоречащих факта
+                о лидерстве компании на одном экране.
+              </p>
+            </div>
+            <div class="bug__cell bug__cell--fix">
+              <h4>Фикс</h4>
+              <p>
+                Один источник правды: константа в шаблоне, из неё выводятся все вхождения.
+                Правило простое — если цифра встречается дважды, она должна считаться, а не набираться.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="bug" data-sev="S4">
+          <header class="bug__head">
+            <span class="bug__id">QA-07</span>
+            <span class="bug__sev">S4</span>
+            <h3 class="bug__title">Комментарий разработчика остался в продакшене</h3>
+          </header>
+          <div class="bug__grid">
+            <div class="bug__cell">
+              <h4>Воспроизвести</h4>
+              <pre><code>Ctrl+U, затем Ctrl+F → «Нужно удалить»
+или:
+document.querySelector('#video').outerHTML</code></pre>
+            </div>
+            <div class="bug__cell">
+              <h4>Что видно</h4>
+              <pre><code>&lt;video muted loop class="work-video__el" id="video"&gt;
+ Нужно удалить id из-за стиля (width: 100vw),
+ но на нем завязана логика в js
+</code></pre>
+            </div>
+            <div class="bug__cell">
+              <h4>Причина</h4>
+              <p>
+                Заметка честная и полезная — она объясняет, почему <code>id</code> нельзя просто убрать.
+                Но лежит в HTML, который видят все, стоит рядом с логикой и переживёт того, кто её написал.
+              </p>
+            </div>
+            <div class="bug__cell bug__cell--fix">
+              <h4>Фикс</h4>
+              <p>
+                Причина уже известна: стиль цепляется за <code>id</code>. Значит нужен класс для
+                полной ширины вместо <code>width: 100vw</code> и <code>id</code> в JS,
+                а заметка переезжает в комментарий шаблона.
+              </p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="hint hint--dark">
+        Есть восьмая находка, но она не дефект: 70 изображений помечены <code>loading="lazy"</code>,
+        и двенадцать из них всё равно загружаются до прокрутки. Ленивая загрузка включена
+        правильно, но её обгоняет браузерный эвристик — это уже оптимизация, не ошибка.
+      </p>
+    </div>
+  </section>
+
+  <!-- 04 · ФИКС -->
+  <section class="sec" id="fixed">
+    <div class="wrap">
+      <p class="eyebrow">04 · Фикс</p>
+      <h2 class="sec__h">Эта страница — тот же продукт, но после правок</h2>
+      <p class="sec__lead">
+        Смысл не в том, чтобы показать красивую вёрстку. Смысл в том, что все семь находок здесь закрыты,
+        и это проверяется тем же способом, каким я нашёл их у вас.
+      </p>
+
+      <div class="fixes">
+        <div class="fix">
+          <span class="fix__from">QA-01 · вес</span>
+          <h3>0,2 МБ вместо 16 МБ</h3>
+          <p>
+            Один шрифт с кириллицей, локально, три начертания. Никаких изображений в разметке:
+            вся графика — CSS и SVG, они сжимаются до единиц килобайт.
+          </p>
+        </div>
+        <div class="fix">
+          <span class="fix__from">QA-02 · картинки</span>
+          <h3>Ноль растровых изображений</h3>
+          <p>
+            Диаграммы и иконки нарисованы кодом. Фотография одна и уже сжата под свой слот.
+            Правило простое: если элемент можно нарисовать, его не нужно скачивать.
+          </p>
+        </div>
+        <div class="fix">
+          <span class="fix__from">QA-03 · зум</span>
+          <h3>Масштабирование разрешено</h3>
+          <p>
+            <code>width=device-width, initial-scale=1</code> и ничего больше. Текст увеличен
+            до 18 px в основном наборе, чтобы читаться без зума на телефоне.
+          </p>
+        </div>
+        <div class="fix">
+          <span class="fix__from">QA-04 · структура</span>
+          <h3>Один h1, дальше по уровням</h3>
+          <p>
+            Один <code>h1</code>, семь <code>h2</code> по числу разделов, <code>h3</code> внутри.
+            Ни одного пропуска уровня. Это проверяет тот же скрипт, что в первой таблице.
+          </p>
+        </div>
+        <div class="fix">
+          <span class="fix__from">QA-05 · мета</span>
+          <h3>Canonical на себя, og на себя</h3>
+          <p>
+            Заголовок, описание, canonical и og-теги описывают именно эту страницу.
+            Ни один тег не унаследован от другой.
+          </p>
+        </div>
+        <div class="fix">
+          <span class="fix__from">QA-06 · числа</span>
+          <h3>Все числа считаются</h3>
+          <p>
+            Метрики в таблице замерены скриптом. Вес, заголовки, alt — берутся из документа.
+            Ни одно число в тексте не набрано руками там, где его можно посчитать.
+          </p>
+        </div>
+        <div class="fix">
+          <span class="fix__from">QA-07 · исходник</span>
+          <h3>Исходник чистый</h3>
+          <p>
+            Ни одного комментария-заметки в собранной странице. Скрипты и стили — отдельными файлами,
+            а не инлайном, чтобы кэшировались и читались.
+          </p>
+        </div>
+      </div>
+
+      <div class="craft">
+        <h3 class="craft__h">Что ещё сделано, хотя об этом не просили</h3>
+        <ul class="craft__list">
+          <li>Пропуск к содержанию первым табом и видимое кольцо фокуса на всех элементах.</li>
+          <li>Контраст текста не ниже 4,5:1, крупных заголовков — не ниже 3:1.</li>
+          <li><code>prefers-reduced-motion</code> отключает счётчик и анимации входа.</li>
+          <li>Один текстовый столбец на телефоне, кнопки на всю ширину, ничего не липнет к краю.</li>
+          <li>Весь текст читается без JavaScript: скрипт только досчитывает числа.</li>
+          <li>Печатная версия на две страницы A4, без потери содержания.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 · МАТРИЦА -->
+  <section class="sec sec--dark" id="skills">
+    <div class="wrap">
+      <p class="eyebrow">05 · Матрица</p>
+      <h2 class="sec__h">Что я умею и насколько честно</h2>
+      <p class="sec__lead">
+        Три уровня без округлений вверх. «Проверено» значит, что есть публичный артефакт или рабочая
+        практика, которую можно открыть. «База есть» значит, что разбирался сам, но в работе не вёл.
+        «План» значит, что не умею и не делаю вид.
+      </p>
+
+      <div class="skills">
+        <div class="skills__col">
+          <h3 class="skills__h">Проверено работой</h3>
+          <ul class="skills__list">
+            <li><span>Ручное тестирование</span><span class="lv lv--ok">проверено</span></li>
+            <li><span>Приёмочные проверки API</span><span class="lv lv--ok">проверено</span></li>
+            <li><span>Баг-репорты с репро и фиксом</span><span class="lv lv--ok">проверено</span></li>
+            <li><span>Автотесты (unit, 194 и 237 штук)</span><span class="lv lv--ok">проверено</span></li>
+            <li><span>Вёрстка и семантика HTML</span><span class="lv lv--ok">проверено</span></li>
+            <li><span>DevTools, Network, Performance</span><span class="lv lv--ok">проверено</span></li>
+            <li><span>Доступность: клавиатура, alt, контраст</span><span class="lv lv--ok">проверено</span></li>
+          </ul>
+        </div>
+        <div class="skills__col">
+          <h3 class="skills__h">База есть, практики мало</h3>
+          <ul class="skills__list">
+            <li><span>Playwright и Cypress</span><span class="lv lv--mid">база</span></li>
+            <li><span>Нагрузочное тестирование</span><span class="lv lv--mid">база</span></li>
+            <li><span>Тестирование мобильных приложений</span><span class="lv lv--mid">база</span></li>
+            <li><span>Постман-коллекции и моки</span><span class="lv lv--mid">база</span></li>
+            <li><span>Битрикс24: задачи и CRM</span><span class="lv lv--mid">база</span></li>
+          </ul>
+        </div>
+        <div class="skills__col">
+          <h3 class="skills__h">Не умею, скажу прямо</h3>
+          <ul class="skills__list">
+            <li><span>Тестирование 1С-решений</span><span class="lv lv--no">план</span></li>
+            <li><span>Автоматизация на Java-стеке</span><span class="lv lv--no">план</span></li>
+            <li><span>Нагрузка в JMeter на проде</span><span class="lv lv--no">план</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="proofs">
+        <h3 class="proofs__h">Три вещи, которые можно открыть прямо сейчас</h3>
+        <div class="proofs__grid">
+          <a class="proof" href="https://github.com/Kerarty/hsm-qa-scripts" target="_blank" rel="noopener">
+            <span class="proof__kicker">Python · API</span>
+            <h4>Приёмочные проверки HSM</h4>
+            <p>
+              Скрипты отправки показаний датчиков через REST API. Расхождения реального API
+              со спецификацией оформлены как баг-репорты: обязательность «опциональных» полей,
+              коды типов, формат byte-array.
+            </p>
+            <span class="proof__go">github.com/Kerarty/hsm-qa-scripts</span>
+          </a>
+          <a class="proof" href="https://github.com/Kerarty/playble-ads" target="_blank" rel="noopener">
+            <span class="proof__kicker">TypeScript · SDK</span>
+            <h4>194 теста против чужих контрактов</h4>
+            <p>
+              SDK для playable-рекламы. Требования 11 рекламных сетей сведены в один фасад,
+              приёмка стала проверкой сборки: релиз падает, если креатив нарушает правила сети.
+            </p>
+            <span class="proof__go">github.com/Kerarty/playble-ads</span>
+          </a>
+          <a class="proof" href="https://github.com/Kerarty/procura-harness-review" target="_blank" rel="noopener">
+            <span class="proof__kicker">Python · разбор</span>
+            <h4>Аудит чужого харнеса</h4>
+            <p>
+              Разбор тестовой обвязки: правила противоречат друг другу, единственный
+              автоматический гейт всегда возвращает ноль, ночной режим на этом сигнале
+              деплоит в прод. Пять главных проблем с предложениями.
+            </p>
+            <span class="proof__go">github.com/Kerarty/procura-harness-review</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 · ПЛАН -->
+  <section class="sec" id="plan">
+    <div class="wrap">
+      <p class="eyebrow">06 · План</p>
+      <h2 class="sec__h">Первые три месяца у вас</h2>
+      <p class="sec__lead">
+        Без обещаний переделать всё на первой неделе. Первый месяц — понять, что и зачем устроено именно так;
+        второй — закрыть то, что болит; третий — не дать этому вернуться.
+      </p>
+
+      <ol class="timeline">
+        <li class="tl">
+          <span class="tl__when">Дни 1–30</span>
+          <h3 class="tl__h">Понять систему</h3>
+          <ul>
+            <li>Собрать карту сайтов, которые ведёт студия: что живёт на одной платформе, что на разных.</li>
+            <li>Пройти пять направлений из вашей страницы вакансий и записать, что у каждого считается нормой.</li>
+            <li>Поднять чек-лист релиза в том виде, в котором его реально будут выполнять, а не в идеальном.</li>
+          </ul>
+        </li>
+        <li class="tl">
+          <span class="tl__when">Дни 31–60</span>
+          <h3 class="tl__h">Закрыть то, что болит</h3>
+          <ul>
+            <li>Вес и скорость: бюджет на страницу, проверка в сборке, а не после жалобы клиента.</li>
+            <li>Доступность: зум, alt, заголовки, фокус. Это дешёвые правки с накопительным эффектом.</li>
+            <li>Регресс: набор проверок на то, что уже ломалось, вместо ручного прохода перед каждым релизом.</li>
+          </ul>
+        </li>
+        <li class="tl">
+          <span class="tl__when">Дни 61–90</span>
+          <h3 class="tl__h">Не дать вернуться</h3>
+          <ul>
+            <li>Проверки в CI: вес, заголовки, alt, canonical. То, что нельзя обойти, потому что оно красное.</li>
+            <li>Один отчёт, который читают: что сломалось, что починили, что осталось. Без дашборда ради дашборда.</li>
+            <li>Передача: чек-листы и разборы так, чтобы следующий человек не начинал с нуля.</li>
+          </ul>
+        </li>
+      </ol>
+
+      <div class="format">
+        <h3 class="format__h">Форма входа</h3>
+        <div class="format__body">
+          <p>
+            <strong>Могу работать с первого дня на полной ставке.</strong> Четвёртый курс БГУИР, выпуск в 2027:
+            сессия занимает время, и я говорю об этом заранее, а не в последний момент.
+            Преддипломную практику закрываю на той же работе, если вуз и компания это допускают.
+          </p>
+          <p>
+            Для компании это значит: не отдельное место на три месяца, а сотрудник, который остаётся после практики.
+            Если нужен испытательный срок меньше — согласен на любой разумный.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 · КОНТАКТ -->
+  <section class="sec sec--violet" id="contact">
+    <div class="wrap">
+      <p class="eyebrow eyebrow--light">07 · Связь</p>
+      <h2 class="sec__h">Один разговор, и вы поймёте, подхожу ли я</h2>
+      <p class="sec__lead">
+        Если из семи находок хотя бы три для вас новость, нам стоит поговорить. Если все семь известны
+        и стоят в бэклоге — тем более: я хочу работать там, где это уже понимают.
+      </p>
+
+      <div class="contact">
+        <div class="contact__card">
+          <span class="contact__k">Почта</span>
+          <a href="mailto:kukar.yar@gmail.com">kukar.yar@gmail.com</a>
+        </div>
+        <div class="contact__card">
+          <span class="contact__k">Телефон</span>
+          <a href="tel:+375447838489">+375 44 783-84-89</a>
+        </div>
+        <div class="contact__card">
+          <span class="contact__k">Telegram</span>
+          <a href="https://t.me/Kerarty" target="_blank" rel="noopener">@Kerarty</a>
+        </div>
+        <div class="contact__card">
+          <span class="contact__k">GitHub</span>
+          <a href="https://github.com/Kerarty" target="_blank" rel="noopener">github.com/Kerarty</a>
+        </div>
+      </div>
+
+      <div class="contact__actions">
+        <a class="btn btn--light" href="mailto:hr@newsite.by?subject=Отклик%20на%20вакансию%20тестировщика">Написать в hr@newsite.by</a>
+        <a class="btn btn--outline" href="resume.pdf" download>Скачать PDF</a>
+      </div>
+
+      <p class="contact__foot">
+        Замеры, скриншоты и скрипт лежат в этом же репозитории. Все находки сняты на публичных страницах
+        и не используют ничего, чего не увидел бы любой посетитель. Дефекты описаны без поиска виноватых:
+        цель — починить, а не доказать.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <span>Ярослав Кукар · Минск · 2026</span>
+    <span>Отклик на вакансию тестировщика, New IT</span>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>

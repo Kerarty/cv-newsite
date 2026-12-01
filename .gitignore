@@ -1,0 +1,10 @@
+# Временные профили браузера и артефакты скриптов проверки
+.shoot-profile-*/
+audit/.check-*/
+audit/.chrome*/
+audit/.measure*/
+*.log
+
+# ОС
+.DS_Store
+Thumbs.db
