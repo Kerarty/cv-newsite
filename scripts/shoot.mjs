@@ -30,6 +30,9 @@ const PORT = Number(arg('port', 4600 + Math.floor(Math.random() * 200)));
 const CDP_PORT = PORT + 500;
 const PROFILE = resolve(arg('profile', `.shoot-profile-${PORT}`));
 const WAIT = Number(arg('wait', 2600));
+// Плотность пикселей: полный скриншот 390 px при DPR 2 весит ~2,8 МБ.
+// Для репозитория про экономию веса снимаем в 1x.
+const DPR = Number(arg('dpr', W < 700 ? 2 : 1));
 
 const CANDIDATES = [
   'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
@@ -119,7 +122,7 @@ const S = (m, p) => send(m, p, sessionId);
 await S('Page.enable');
 await S('Runtime.enable');
 await S('Emulation.setDeviceMetricsOverride', {
-  width: W, height: H, deviceScaleFactor: W < 700 ? 2 : 1, mobile: W < 700,
+  width: W, height: H, deviceScaleFactor: DPR, mobile: W < 700,
 });
 // Снимаем в покое: без анимаций входа, чтобы кадр был стабильным.
 await S('Emulation.setEmulatedMedia', {

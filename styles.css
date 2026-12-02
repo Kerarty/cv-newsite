@@ -74,7 +74,9 @@
   --paper-2: #e9e7da;
   --ink: #151823;
   --ink-soft: #3d4050;
-  --ink-mute: #6a6d7d;
+  /* Было #6a6d7d — ровно 4,52 при норме 4,5. Запас 0,02 не переживает
+     смену фона, поэтому опускаем до 4,94. */
+  --ink-mute: #646777;
   --violet: #5700e5;
   --violet-deep: #3d00a3;
   --violet-wash: #ece4ff;
@@ -85,6 +87,9 @@
 
   --wrap: 1180px;
   --gut: 24px;
+  /* Высота липкой шапки: от неё считаются отступы якорей и фокуса.
+     Меняешь шапку — меняй здесь, а не в четырёх местах. */
+  --header-h: 64px;
 
   --s1: 8px;
   --s2: 16px;
@@ -100,6 +105,20 @@
   --body: 1.125rem;
   --small: 0.95rem;
   --tiny: 0.8rem;
+  /* Микро-подписи над содержимым. Один токен на все 0,68–0,72rem,
+     чтобы на телефоне поднять их разом. Ниже 12 px не опускаемся:
+     0,75rem = 12 px при корневом 16. */
+  --label: 0.76rem;
+  --label-xs: 0.75rem;
+
+  color-scheme: light;
+}
+
+/* 0,75rem = 12 px при корневом 16 — нижняя граница для подписей.
+   На 768–900 px (планшет, телефон в альбомной ориентации) мобильный
+   блок на 600 не срабатывает, поэтому держим порог отдельно. */
+@media (max-width: 900px) {
+  :root { --label: 0.78rem; --label-xs: 0.76rem; }
 }
 
 *,
@@ -109,6 +128,14 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
+  /* Якорь не должен уезжать под липкую шапку. */
+  scroll-padding-top: calc(var(--header-h) + 12px);
+}
+
+/* clip не создаёт скролл-контейнер, поэтому не ломает position: sticky
+   (в отличие от overflow-x: hidden на body). */
+@supports (overflow: clip) {
+  html { overflow-x: clip; }
 }
 
 body {
@@ -120,7 +147,6 @@ body {
   line-height: 1.62;
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -136,13 +162,21 @@ body {
 
 img { max-width: 100%; height: auto; display: block; }
 a { color: var(--violet); text-underline-offset: 3px; }
+
+/* Ссылки и кнопки на тач-экране: убираем 300 мс задержку двойного тапа
+   и серую подсветку, которая на этой палитре выглядит грязно. */
+a, button, summary { touch-action: manipulation; }
+a, button, summary, .btn { -webkit-tap-highlight-color: transparent; }
+
 code {
   font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-  font-size: 0.88em;
+  /* Нижняя граница 12 px: в подписях 0,8rem код уходил на 11,3 px
+     и на телефоне читался только после зума. */
+  font-size: max(0.86em, 12px);
   background: rgba(21, 24, 35, 0.07);
   padding: 0.12em 0.36em;
   border-radius: 2px;
-  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .visually-hidden {
@@ -159,7 +193,11 @@ code {
   width: 100%;
   max-width: var(--wrap);
   margin-inline: auto;
-  padding-inline: var(--gut);
+  /* Вырез и скругления: безопасная зона добавляется к обычному отступу.
+     Работает только вместе с viewport-fit=cover в meta viewport —
+     без него env() всегда возвращает 0. */
+  padding-inline: max(var(--gut), env(safe-area-inset-left))
+                 max(var(--gut), env(safe-area-inset-right));
 }
 
 /* ---------- skip link ---------- */
@@ -189,6 +227,8 @@ code {
   position: sticky;
   top: 0;
   z-index: 100;
+  /* Плотный фон, без blur: просвечивание шапки на телефоне стоит
+     лишнего композитинга, а страница — про вес и скорость. */
   background: var(--paper);
   border-bottom: 1px solid var(--line);
 }
@@ -196,8 +236,8 @@ code {
   display: flex;
   align-items: center;
   gap: var(--s3);
-  min-height: 62px;
-  padding-block: 8px;
+  min-height: var(--header-h);
+  padding-block: 6px;
 }
 .top__mark {
   display: inline-flex;
@@ -211,12 +251,15 @@ code {
   white-space: nowrap;
   min-height: 44px;
   padding: 8px 0;
+  /* Тап-подсветка на мобильном не нужна: у нас свой hover/focus. */
+  -webkit-tap-highlight-color: transparent;
 }
 .top__mark-dot {
   width: 11px; height: 11px;
   background: var(--yellow);
   border: 1.5px solid var(--ink);
   display: inline-block;
+  flex: none;
 }
 .top__nav {
   display: flex;
@@ -234,6 +277,8 @@ code {
   display: inline-flex;
   align-items: center;
   position: relative;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 .top__nav a::after {
   content: '';
@@ -246,7 +291,8 @@ code {
   transition: transform 0.22s cubic-bezier(0.2, 0.7, 0.3, 1);
 }
 .top__nav a:hover::after,
-.top__nav a:focus-visible::after { transform: scaleX(1); }
+.top__nav a:focus-visible::after,
+.top__nav a[aria-current]::after { transform: scaleX(1); }
 .top__pdf {
   background: var(--ink);
   color: var(--paper);
@@ -258,14 +304,110 @@ code {
   display: inline-flex;
   align-items: center;
   white-space: nowrap;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   transition: background 0.18s ease, transform 0.12s ease;
 }
 .top__pdf:hover { background: var(--violet); }
 .top__pdf:active { transform: translateY(1px); }
 
+/* Меню-гармошка: <details> работает и без JavaScript.
+   На широком экране ссылки и так видны — гармошка скрыта. */
+.menu {
+  display: none;
+  margin-left: auto;
+}
+
+/* Панель позиционируется от шапки, а не от кнопки: на 320 px панель
+   шире кнопки на 70 px и привязка к кнопке выталкивала её за левый край. */
+.top__in { position: relative; }
+.menu__panel {
+  position: absolute;
+  /* Правая граница панели совпадает с правой границей контента,
+     а не с краем экрана: --gut уже учтён в .wrap. */
+  right: var(--gut);
+  top: calc(100% + 8px);
+  width: min(78vw, 300px);
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: 0 18px 40px rgba(21, 24, 35, 0.18);
+  padding: 6px;
+  z-index: 5;
+  max-height: calc(100dvh - var(--header-h) - 24px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.menu__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 14px;
+  font-family: inherit;
+  font-size: var(--small);
+  font-weight: 700;
+  color: var(--ink);
+  background: transparent;
+  border: 2px solid var(--ink);
+  cursor: pointer;
+  list-style: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.menu__btn::-webkit-details-marker { display: none; }
+.menu__btn::after {
+  content: '';
+  width: 9px; height: 9px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.18s ease;
+}
+.menu[open] > .menu__btn { background: var(--ink); color: var(--paper); }
+.menu[open] > .menu__btn::after { transform: translateY(2px) rotate(225deg); }
+.menu__panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  width: min(78vw, 300px);
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: 0 18px 40px rgba(21, 24, 35, 0.18);
+  padding: 6px;
+  z-index: 5;
+}
+.menu__panel a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 10px 14px;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 500;
+  border-bottom: 1px solid var(--line);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.menu__panel a:last-child { border-bottom: 0; }
+.menu__panel a:active,
+.menu__panel a:hover { background: var(--violet-wash); }
+.menu__panel a[aria-current] { color: var(--violet); font-weight: 700; }
+
 @media (max-width: 900px) {
   .top__nav { display: none; }
-  .top__pdf { margin-left: auto; }
+  .menu { display: block; margin-left: auto; }
+  /* Кнопка PDF уступает место меню: на 320–390 px три элемента
+     в ряд не помещаются, и PDF вылезал за экран на 2 px. */
+  .top__pdf { margin-left: 0; padding-inline: 13px; }
+  .top__in { gap: 10px; }
+  .top__mark { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+}
+
+@media (max-width: 420px) {
+  .top__mark { font-size: 0.9rem; }
+  .top__pdf { padding-inline: 11px; font-size: 0.88rem; }
 }
 
 /* ---------- type ---------- */
@@ -487,7 +629,7 @@ code {
   margin: var(--s3) 0 0;
   line-height: 1.6;
 }
-.scale__note code { font-size: 0.9em; }
+.scale__note code { font-size: max(0.95em, 12px); }
 
 /* ---------- comparison table ---------- */
 .table-wrap { overflow-x: auto; }
@@ -563,7 +705,7 @@ code {
   letter-spacing: 0.04em;
 }
 .bug__sev {
-  font-size: 0.7rem;
+  font-size: var(--label);
   font-weight: 900;
   letter-spacing: 0.08em;
   padding: 3px 8px;
@@ -596,8 +738,12 @@ code {
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: var(--s3);
 }
+/* Колонка грида по умолчанию не сжимается уже min-content, а min-content
+   у блока кода — самая длинная строка. Без min-width: 0 <pre> расширяет
+   грид за экран: на 390 px документ доезжал до 629. */
+.bug__grid > * { min-width: 0; }
 .bug__cell h4 {
-  font-size: 0.7rem;
+  font-size: var(--label);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   font-weight: 700;
@@ -616,9 +762,12 @@ code {
   border: 1px solid #2b2f42;
   padding: 13px 15px;
   overflow-x: auto;
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   line-height: 1.6;
   color: #d8dbe6;
+  /* Инерционный скролл длинной строки кода внутри блока. */
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
 }
 .bug__cell pre code {
   background: none !important;
@@ -667,7 +816,7 @@ code {
 .fix:hover { background: var(--white); }
 .fix__from {
   display: inline-block;
-  font-size: 0.7rem;
+  font-size: var(--label);
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -735,7 +884,7 @@ code {
   padding: clamp(20px, 2.4vw, 30px);
 }
 .skills__h {
-  font-size: 0.72rem;
+  font-size: var(--label);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   font-weight: 700;
@@ -762,7 +911,7 @@ code {
 }
 .skills__list li:last-child { border-bottom: 0; }
 .lv {
-  font-size: 0.66rem;
+  font-size: var(--label-xs);
   font-weight: 700;
   letter-spacing: 0.07em;
   text-transform: uppercase;
@@ -803,7 +952,7 @@ code {
   background: #232739;
 }
 .proof__kicker {
-  font-size: 0.68rem;
+  font-size: var(--label);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -825,10 +974,12 @@ code {
   flex: 1;
 }
 .proof__go {
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   font-weight: 600;
   color: var(--yellow);
-  word-break: break-all;
+  /* Адрес репозитория длиннее колонки: рвём по любому месту, иначе
+     он растягивает карточку и уводит документ за экран. */
+  overflow-wrap: anywhere;
 }
 
 /* ---------- timeline ---------- */
@@ -848,7 +999,7 @@ code {
 }
 .tl__when {
   display: inline-block;
-  font-size: 0.7rem;
+  font-size: var(--label);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -912,7 +1063,7 @@ code {
 }
 .contact__card:hover { background: var(--violet-deep); }
 .contact__k {
-  font-size: 0.68rem;
+  font-size: var(--label);
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -974,11 +1125,22 @@ code {
 
 @media (max-width: 600px) {
   :root {
-    --gut: 18px;
+    --gut: 16px;
     --s5: 48px;
     --s6: 56px;
     --s7: 64px;
     --body: 1.0625rem;
+    --header-h: 60px;
+    /* На 390 px заголовок героя при 41,6 px занимает три строки и
+       выталкивает кнопки за сгиб. 2,25rem — та же иерархия, но
+       первый экран целиком читается без прокрутки. */
+    --display: clamp(2.25rem, 9.5vw, 3.2rem);
+    --h2: clamp(1.7rem, 7vw, 2.3rem);
+    /* Корневой кегль 16 px: 0,78rem = 12,5 px, 0,8rem = 12,8 px.
+       Ниже 12 px на телефоне не опускаемся — иначе метка читается
+       только после пинч-зума. */
+    --label: 0.8rem;
+    --label-xs: 0.78rem;
   }
   .hero::after { display: none; }
   .bug__grid { grid-template-columns: 1fr; }
@@ -986,16 +1148,67 @@ code {
   .btn { width: 100%; }
   .hero__actions,
   .contact__actions { flex-direction: column; }
-  .cmp { min-width: 0; font-size: 0.86rem; }
-  .cmp th, .cmp td { padding: 12px 10px; }
-  .cmp tbody th { width: 46%; }
   .foot__in { flex-direction: column; gap: 6px; }
   .skills__list li { flex-wrap: wrap; gap: 4px; }
+
+  /* Замер: вместо горизонтальной прокрутки — карточки из двух строк.
+     Каждая строка таблицы становится блоком, первая ячейка — его заголовком. */
+  .cmp { min-width: 0; font-size: 0.98rem; display: block; }
+  .cmp caption { display: block; }
+  .cmp thead { display: none; }
+  .cmp tbody { display: block; }
+  .cmp tr {
+    display: block;
+    border-bottom: 2px solid var(--ink);
+    padding: 14px 0;
+  }
+  .cmp tbody th,
+  .cmp td {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--s2);
+    width: auto !important;
+    padding: 3px 0;
+    border: 0;
+    text-align: right;
+  }
+  .cmp tbody th {
+    font-weight: 700;
+    color: var(--ink);
+    text-align: left;
+    font-size: var(--label);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding-bottom: 6px;
+  }
+  .cmp td:last-child {
+    background: none;
+    padding: 0;
+    margin: 0;
+    white-space: normal;
+    text-align: right;
+  }
+  .cmp td:last-child { font-weight: 700; color: var(--ink); }
+  /* Подпись колонки видна только в карточном режиме: иначе подпись
+     от заголовка таблицы теряется. */
+  .cmp td::before {
+    content: attr(data-col);
+    font-size: var(--label);
+    font-weight: 500;
+    color: var(--ink-mute);
+    text-transform: none;
+    letter-spacing: 0;
+    text-align: left;
+    flex: none;
+  }
+  .cmp tbody th::after { content: ''; }
 }
 
 @media (max-width: 380px) {
-  .scale__label { font-size: 0.82rem; }
-  .bug__id { font-size: 0.78rem; }
+  .scale__label { font-size: 0.9rem; }
+  .bug__id { font-size: 0.82rem; }
+  :root { --gut: 14px; }
 }
 
 /* ---------- print ---------- */

@@ -3,6 +3,8 @@
 audit/.check-*/
 audit/.chrome*/
 audit/.measure*/
+audit/.mob-*/
+audit/.probe-*/
 *.log
 
 # ОС

@@ -128,6 +128,13 @@
       ? 'Заблокирован'
       : 'Разрешён';
 
+    // Мобильная ширина: помещается ли документ в экран без горизонтальной прокрутки.
+    var docW = document.documentElement.scrollWidth;
+    var vw = window.innerWidth || docW;
+    out.viewportW = docW <= vw + 1
+      ? vw + ' px, без прокрутки'
+      : docW + ' px при экране ' + vw;
+
     Object.keys(out).forEach(function (key) {
       var targets = document.querySelectorAll('[data-live="' + key + '"]');
       if (!targets.length || !out[key]) return;
@@ -137,11 +144,48 @@
     });
   }
 
+  /* ---------- 4. Мобильное меню ----------
+     <details> работает и без скрипта; скрипт добавляет только то,
+     чего у него нет: закрытие по Esc, по клику мимо и по выбору пункта. */
+  function initMenu() {
+    var menu = document.querySelector('.menu');
+    if (!menu) return;
+    var panel = menu.querySelector('.menu__panel');
+    var summary = menu.querySelector('.menu__btn');
+    if (!panel || !summary) return;
+
+    function close(returnFocus) {
+      if (!menu.open) return;
+      menu.open = false;
+      if (returnFocus) summary.focus();
+    }
+
+    // Переход по якорю на телефоне: меню не должно оставаться поверх секции.
+    panel.addEventListener('click', function (e) {
+      if (e.target.closest('a')) close(false);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') close(true);
+    });
+
+    document.addEventListener('pointerdown', function (e) {
+      if (menu.open && !menu.contains(e.target)) close(false);
+    });
+
+    // Ушли на широкий экран — состояние гармошки больше не имеет смысла.
+    var wide = window.matchMedia('(min-width: 901px)');
+    var onChange = function () { if (wide.matches) close(false); };
+    if (wide.addEventListener) wide.addEventListener('change', onChange);
+    else if (wide.addListener) wide.addListener(onChange);
+  }
+
   /* ---------- запуск ---------- */
   function init() {
     animateHeroNumber();
     animateBars();
     measureThisPage();
+    initMenu();
   }
 
   if (document.readyState === 'complete') {

@@ -2,7 +2,7 @@
 <html lang="ru" data-type="service">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ярослав Кукар — тестировщик ПО · приёмочный тест страницы вакансий New IT</title>
 <meta name="description" content="Шесть находок на странице вакансий newsite.by: три аватара из пятнадцати не масштабированы, заблокированный зум, 21 заголовок h1, canonical на главную. У каждой находки шаги воспроизведения, фикс и оценка, могло ли это быть задумано. Резюме тестировщика.">
 <meta name="theme-color" content="#5700e5">
@@ -34,6 +34,17 @@
       <a href="#plan">План</a>
       <a href="#contact">Связь</a>
     </nav>
+    <details class="menu">
+      <summary class="menu__btn">Разделы</summary>
+      <nav class="menu__panel" aria-label="Разделы">
+        <a href="#scale">Замер</a>
+        <a href="#findings">Находки</a>
+        <a href="#fixed">Фикс</a>
+        <a href="#skills">Матрица</a>
+        <a href="#plan">План</a>
+        <a href="#contact">Связь</a>
+      </nav>
+    </details>
     <a class="top__pdf" href="resume.pdf" download>PDF</a>
   </div>
 </header>
@@ -104,43 +115,48 @@
           <tbody>
             <tr>
               <th scope="row">Вес при холодном кэше</th>
-              <td><data value="16.0">16,0 МБ</data></td>
-              <td><data class="live" data-live="weight">—</data></td>
+              <td data-col="Их страница"><data value="16.0">16,0 МБ</data></td>
+              <td data-col="Эта страница"><data class="live" data-live="weight">—</data></td>
             </tr>
             <tr>
               <th scope="row">Запросов к серверу</th>
-              <td><data value="91">91</data></td>
-              <td><data class="live" data-live="requests">—</data></td>
+              <td data-col="Их страница"><data value="91">91</data></td>
+              <td data-col="Эта страница"><data class="live" data-live="requests">—</data></td>
             </tr>
             <tr>
               <th scope="row">Изображений на странице</th>
-              <td><data value="84">84</data></td>
-              <td><data class="live" data-live="images">—</data></td>
+              <td data-col="Их страница"><data value="84">84</data></td>
+              <td data-col="Эта страница"><data class="live" data-live="images">—</data></td>
             </tr>
             <tr>
               <th scope="row">Самый тяжёлый файл</th>
-              <td>4,1 МБ — <code>playx2.png</code></td>
-              <td><data class="live" data-live="heaviest">—</data></td>
+              <td data-col="Их страница">4,1 МБ — <code>playx2.png</code></td>
+              <td data-col="Эта страница"><data class="live" data-live="heaviest">—</data></td>
             </tr>
             <tr>
               <th scope="row">Крупнейшее изображение</th>
-              <td>4021 × 4021 px</td>
-              <td><data class="live" data-live="biggest">—</data></td>
+              <td data-col="Их страница">4021 × 4021 px</td>
+              <td data-col="Эта страница"><data class="live" data-live="biggest">—</data></td>
             </tr>
             <tr>
               <th scope="row">Заголовков h1</th>
-              <td><data value="21">21</data></td>
-              <td><data class="live" data-live="h1">—</data></td>
+              <td data-col="Их страница"><data value="21">21</data></td>
+              <td data-col="Эта страница"><data class="live" data-live="h1">—</data></td>
             </tr>
             <tr>
               <th scope="row">Изображений без alt</th>
-              <td>3 на главной</td>
-              <td><data class="live" data-live="noalt">—</data></td>
+              <td data-col="Их страница">3 на главной</td>
+              <td data-col="Эта страница"><data class="live" data-live="noalt">—</data></td>
             </tr>
             <tr>
               <th scope="row">Масштабирование пальцем</th>
-              <td>Заблокировано</td>
-              <td><data class="live" data-live="zoom">—</data></td>
+              <td data-col="Их страница">Заблокировано</td>
+              <td data-col="Эта страница"><data class="live" data-live="zoom">—</data></td>
+            </tr>
+            <tr>
+              <th scope="row">Ширина на телефоне</th>
+              <td data-col="Их страница">Влезает, но зум запрещён</td>
+              <td data-col="Эта страница"><data class="live" data-live="viewportW">—</data></td>
             </tr>
           </tbody>
         </table>
@@ -517,9 +533,11 @@ document.querySelector('#video').outerHTML</code></pre>
         <h3 class="craft__h">Что ещё сделано, хотя об этом не просили</h3>
         <ul class="craft__list">
           <li>Пропуск к содержанию первым табом и видимое кольцо фокуса на всех элементах.</li>
-          <li>Контраст текста не ниже 4,5:1, крупных заголовков — не ниже 3:1.</li>
+          <li>Контраст текста не ниже 4,5:1 с запасом: серые подписи дают 4,94.</li>
           <li><code>prefers-reduced-motion</code> отключает счётчик и анимации входа.</li>
-          <li>Один текстовый столбец на телефоне, кнопки на всю ширину, ничего не липнет к краю.</li>
+          <li>Один столбец на телефоне, кнопки на всю ширину, ни одной подписи мельче 12 px.</li>
+          <li>Меню на телефоне работает без JavaScript и закрывается по Esc.</li>
+          <li>Таблица замера на узком экране — карточки, а не горизонтальная прокрутка.</li>
           <li>Весь текст читается без JavaScript: скрипт только досчитывает числа.</li>
           <li>Печатная версия на две страницы A4, без потери содержания.</li>
         </ul>

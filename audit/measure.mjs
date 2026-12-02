@@ -8,7 +8,7 @@
  */
 import { spawn } from 'node:child_process';
 import { writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
-import { dirname } from 'node:path';
+import { dirname, resolve } from 'node:path';
 
 const argv = process.argv.slice(2);
 const arg = (name, def) => {
@@ -25,7 +25,8 @@ const OUT = arg('out', 'audit/measurements.json');
 const W = Number(arg('width', 1440));
 const H = Number(arg('height', 900));
 const PORT = Number(arg('port', 9411));
-const PROFILE = arg('profile', 'audit/.chrome');
+// Абсолютный путь обязателен: с относительным --user-data-dir CDP не стартует.
+const PROFILE = resolve(arg('profile', 'audit/.chrome'));
 
 const CANDIDATES = [
   'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
