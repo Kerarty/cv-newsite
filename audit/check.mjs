@@ -40,6 +40,8 @@ const MIME = {
   '.woff2': 'font/woff2', '.pdf': 'application/pdf', '.json': 'application/json; charset=utf-8',
 };
 const ROOT = resolve('.');
+// Внешний URL проверяем напрямую, локальный — через свой сервер.
+const EXTERNAL = /^https?:\/\//i.test(arg('url', 'index.html'));
 
 const server = createServer((req, res) => {
   try {
@@ -50,10 +52,11 @@ const server = createServer((req, res) => {
     res.writeHead(200, { 'content-type': MIME[extname(file).toLowerCase()] || 'application/octet-stream' });
     res.end(data);
   } catch {
-    res.writeHead(404).end('not found');
+    if (!res.headersSent) res.writeHead(404);
+    res.end('not found');
   }
 });
-await new Promise((r) => server.listen(PORT, '127.0.0.1', r));
+if (!EXTERNAL) await new Promise((r) => server.listen(PORT, '127.0.0.1', r));
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 try { rmSync(PROFILE, { recursive: true, force: true }); } catch {}
@@ -227,8 +230,9 @@ for (const page of PAGES) {
     await S('Emulation.setDeviceMetricsOverride', {
       width: size.w, height: size.h, deviceScaleFactor: 1, mobile: size.w < 700,
     });
-    await S('Page.navigate', { url: `http://127.0.0.1:${PORT}/${page}` });
-    await sleep(1600);
+    await S('Page.navigate', { url: EXTERNAL ? page : `http://127.0.0.1:${PORT}/${page}` });
+    // Внешней странице нужно больше времени: шрифты и картинки идут по сети.
+    await sleep(EXTERNAL ? 6000 : 1600);
     const { result } = await S('Runtime.evaluate', { expression: EXPR, returnByValue: true });
     const d = result.value;
 
